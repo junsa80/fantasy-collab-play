@@ -550,6 +550,14 @@
       var r = ROOMS[id];
       var seen = meta.visited.indexOf(id) >= 0;
       var c = el("div", "cell" + (id === meta.room ? " on" : seen ? " seen" : ""), r.short);
+      var symbols={gate:"🏰",armory:"⚔️",watch:"🔭",banquet:"🥂",servants:"🛏️",kitchen:"🍲",store:"📦",terrace:"🌿",throne:"👑"};
+      var icon=el("span","roomMark",symbols[id]||"◇");
+      icon.setAttribute("aria-hidden","true");c.prepend(icon);
+      if(id===meta.room){
+        var lead=ALLIES[meta.party[0]];
+        c.setAttribute("aria-current","location");
+        c.appendChild(el("span","partyPin",lead?lead.name.slice(0,2):"나"));
+      }
       map.appendChild(c);
     });
     app.appendChild(map);
@@ -625,6 +633,17 @@
     sheet.appendChild(el("h2", "", p.label));
     sheet.appendChild(el("p", "muted", p.steps + "걸음 · 안전 " + p.plan.safeUsed + " · 위험 걸음 " + p.plan.risky + " · 조우 " + pct + "%"));
     sheet.appendChild(el("p", "muted", "조우 = 위험 걸음 × 9% + 도착지 위험. 상한 75%. 주사위 1–100."));
+    if(p.die>0){
+      var face=el("strong","rollFace",String(p.die));
+      face.setAttribute("aria-label","주사위 결과 "+p.die);
+      sheet.appendChild(face);
+      if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+        var frame=0,timer=setInterval(function(){
+          if(!face.isConnected||++frame>=8){clearInterval(timer);face.textContent=String(p.die);return}
+          face.textContent=String((p.die+frame*37)%100+1);
+        },58);
+      }
+    }
     if (p.die == null) {
       sheet.appendChild(btn("roll", p.loot && p.loot.fixed ? "그대로 맞선다" : "그대로 간다", p.loot && p.loot.fixed ? "주사위 없음" : "주사위를 지금 굴린다", true));
       sheet.appendChild(btn("cancel", "그만둔다", "걸음은 아직 쓰지 않았다"));
@@ -642,6 +661,7 @@
   }
   function commitRoll() {
     var p = pending;
+    if(!p||p.die!=null)return;
     if (p.loot && p.loot.fixed) {
       p.die = 0;
       p.fight = true;

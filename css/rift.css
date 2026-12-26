@@ -38,3 +38,10 @@ p { margin: 0; }
 .sheet { border: 1px solid #e4c27a; border-radius: 18px; padding: 14px; display: grid; gap: 10px; }
 .unit { display: grid; gap: 4px; }
 .aim { outline: 2px solid #e4c27a; }
+
+.map .cell{position:relative;display:grid;align-content:center;justify-items:center;gap:4px;padding:7px 2px;background-image:linear-gradient(145deg,#9586e315,transparent)}
+.roomMark{font-size:23px;filter:drop-shadow(0 3px 4px #0009)}
+.partyPin{position:absolute;right:3px;top:-6px;background:#ffe19b;border:2px solid #825c22;box-shadow:0 3px 9px #0008;color:#291e16;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:11px}
+.rollFace{display:grid;place-items:center;width:70px;height:70px;margin:12px auto;background:linear-gradient(150deg,#fff1ce,#edba69);color:#32223a;border:3px solid #fff3da;border-radius:16px;box-shadow:0 5px 0 #865427,0 8px 24px #ffbd5538;font:900 28px system-ui}
+@media(prefers-reduced-motion:no-preference){.rollFace{animation:toss .51s ease-out}}
+@keyframes toss{0%{transform:translateY(-28px) rotate(-150deg) scale(.5)}70%{transform:translateY(3px) rotate(12deg)}85%{transform:translateY(-6px) rotate(-6deg)}}
